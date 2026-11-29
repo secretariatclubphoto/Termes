@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0055a5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lexique Photo">
+    <meta name="description" content="Dictionnaire technique et techniques photographiques des membres du Photo Club Image 2000">
+    <title>Lexique Photo — Photo Club Image 2000</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           1. VARIABLES DE THÈMES (SOMBRE / CLAIR / NUIT)
+           ========================================== */
+        :root {
+            --bg-page: #0b0d12;
+            --bg-card: #12141a;
+            --bg-bar: #090b0f;
+            --bg-box: rgba(255, 255, 255, 0.05);
+            --bg-field: #0e1015;
+            --accent: #f59e0b;
+            --accent-contrast: #111827;
+            --accent-soft: rgba(245, 158, 11, 0.18);
+            --sharp: #10b981;
+            --sharp-soft: rgba(16, 185, 129, 0.22);
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.12);
+            --club-blue: #0055a5;
+            --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-club: 'Oswald', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body.theme-highkey {
+            --bg-page: #f1f5f9;
+            --bg-card: #f8fafc;
+            --bg-bar: #ffffff;
+            --bg-box: #ffffff;
+            --bg-field: #f1f5f9;
+            --accent: #0055a5;
+            --accent-contrast: #ffffff;
+            --accent-soft: rgba(0, 85, 165, 0.12);
+            --sharp: #059669;
+            --sharp-soft: rgba(5, 150, 105, 0.12);
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: rgba(15, 23, 42, 0.14);
+        }
+
+        body.theme-night {
+            --bg-page: #040000;
+            --bg-card: #0a0202;
+            --bg-bar: #160303;
+            --bg-box: rgba(220, 38, 38, 0.08);
+            --bg-field: #070101;
+            --accent: #ef4444;
+            --accent-contrast: #1a0303;
+            --accent-soft: rgba(239, 68, 68, 0.22);
+            --sharp: #f87171;
+            --sharp-soft: rgba(239, 68, 68, 0.25);
+            --text: #fca5a5;
+            --text-muted: #b91c1c;
+            --border: rgba(239, 68, 68, 0.28);
+        }
+
+        /* ==========================================
+           2. RESET GLOBAL, TYPOGRAPHIE & RÈGLES TACTILES
+           ========================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background: var(--bg-page);
+            color: var(--text);
+            font-family: var(--font-system);
+            -webkit-text-size-adjust: 100%;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        button, a, select, input, [role="button"] {
+            touch-action: manipulation;
+        }
+
+        input, select {
+            font-size: 16px;
+            font-family: var(--font-system);
+        }
+
+        /* ==========================================
+           3. CONTENEUR PRINCIPAL (.app-shell)
+           ========================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 560px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--club-blue);
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        @media (min-width: 561px) {
+            body {
+                padding: 14px;
+            }
+            .app-shell {
+                min-height: calc(100dvh - 28px);
+                border: 1px solid var(--border);
+                border-left: 5px solid var(--club-blue);
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            }
+        }
+
+        /* ==========================================
+           4. BARRE SUPÉRIEURE COLLANTE (.top-bar)
+           ========================================== */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bg-bar);
+            border-bottom: 1px solid var(--border);
+            padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .top-bar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--club-blue);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 85, 165, 0.35);
+        }
+
+        .brand-titles {
+            min-width: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-family: var(--font-club);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--text);
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-install {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #0055a5;
+            color: #ffffff;
+            border: none;
+            border-radius: 99px;
+            padding: 0 14px;
+            min-height: 42px;
+            font-family: var(--font-club);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 85, 165, 0.35);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-install.is-visible {
+            display: inline-flex;
+        }
+
+        .btn-install:active {
+            transform: scale(0.97);
+        }
+
+        .theme-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .theme-btn {
+            flex: 1;
+            min-height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-box);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           5. COMPOSANTS D'INTERFACE & GRILLES
+           ========================================== */
+        .app-main {
+            flex: 1;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel-card {
+            background: var(--bg-box);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .field {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--bg-field);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            min-height: 46px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .field:focus-within {
+            border-color: var(--accent);
+        }
+
+        .field-icon {
+            padding-left: 12px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .field input {
+            width: 100%;
+            min-height: 44px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            padding: 8px 44px 8px 10px;
+            font-size: 16px;
+        }
+
+        .field input::placeholder {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .btn-clear {
+            position: absolute;
+            right: 4px;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-clear.visible {
+            display: flex;
+        }
+
+        .section-label {
+            font-family: var(--font-club);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--accent);
+            margin: 0 0 6px 0;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .cat-grid, .row-2 {
+                grid-template-columns: 1fr;
+            }
+            .theme-switch {
+                width: 100%;
+            }
+            .theme-btn {
+                flex: 1;
+                min-height: 42px;
+            }
+        }
+
+        .stat-box {
+            background: var(--bg-box);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            min-height: 46px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-box.primary {
+            border-color: var(--sharp);
+            background: var(--sharp-soft);
+        }
+
+        .stat-box-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .stat-box-value {
+            font-family: var(--font-club);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-box.primary .stat-box-value {
+            color: var(--sharp);
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            min-height: 42px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-field);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .chip.selected {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .chip-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .chip-count {
+            font-size: 11px;
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+
+        .alpha-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .alpha-btn {
+            min-width: 38px;
+            min-height: 42px;
+            padding: 0 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-field);
+            color: var(--text);
+            font-family: var(--font-club);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .alpha-btn.selected {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
+        }
+
+        .alpha-btn.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .btn-action {
+            width: 100%;
+            min-height: 46px;
+            border-radius: 11px;
+            border: none;
+            background: var(--accent);
+            color: var(--accent-contrast);
+            font-family: var(--font-club);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 14px;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            min-height: 46px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg-field);
+            color: var(--text);
+            font-family: var(--font-club);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 14px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* ==========================================
+           6. CARTES DES TERMES (.tool-item)
+           ========================================== */
+        .terms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tool-item {
+            background: var(--bg-box);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--club-blue);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .tool-item:hover, .tool-item:active {
+            border-color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .tool-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .cat-badge {
+            font-family: var(--font-club);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .letter-tag {
+            font-family: var(--font-club);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .tool-item-title {
+            margin: 0;
+            font-family: var(--font-club);
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .tool-item-en {
+            margin: -4px 0 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .tool-item-desc {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text);
+            opacity: 0.92;
+        }
+
+        .tool-item-footer {
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .spec-pill {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--bg-field);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 72%;
+        }
+
+        .fiche-link {
+            font-family: var(--font-club);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 28px 16px;
+            background: var(--bg-box);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        /* ==========================================
+           7. TABLEAUX DÉFILANTS & ZONES CANVAS
+           ========================================== */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-box);
+        }
+
+        table.matrix {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        table.matrix th, table.matrix td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .cam-stage, canvas.tool-canvas {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-field);
+            display: block;
+        }
+
+        /* ==========================================
+           8. MODALE FICHE TECHNIQUE (max-height: 92dvh)
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 540px;
+            max-height: 92dvh;
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--club-blue);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-header {
+            background: var(--bg-bar);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .modal-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-icon-btn {
+            min-height: 42px;
+            min-width: 42px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-box);
+            color: var(--text);
+            font-family: var(--font-club);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-title {
+            margin: 4px 0 0 0;
+            font-family: var(--font-club);
+            font-size: 23px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+            color: var(--text);
+        }
+
+        .modal-practice-box {
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modal-specs-wrap, .modal-related-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .modal-footer {
+            background: var(--bg-bar);
+            border-top: 1px solid var(--border);
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) 14px;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================
+           9. PIED DE PAGE
+           ========================================== */
+        .app-footer {
+            background: var(--bg-bar);
+            border-top: 1px solid var(--border);
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .exif-strip {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .exif-tag {
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-family: var(--font-club);
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <!-- Barre supérieure collante (.top-bar) -->
+        <header class="top-bar">
+            <div class="top-bar-row">
+                <div class="brand-wrap" onclick="resetAllFilters()" role="button" tabindex="0">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
+                            <line x1="9.69" y1="8" x2="21.17" y2="8"/>
+                            <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
+                            <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
+                            <line x1="14.31" y1="16" x2="2.83" y2="16"/>
+                            <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
+                        </svg>
+                    </div>
+                    <div class="brand-titles">
+                        <h1 class="brand-title">Lexique Photo — Image 2000</h1>
+                        <p class="brand-sub">Dictionnaire technique des membres du club</p>
+                    </div>
+                </div>
+
+                <button id="installAppBtn" class="btn-install" type="button" aria-label="Installer l'application">
+                    📲 Installer l'appli
+                </button>
+            </div>
+
+            <!-- Sélecteur des 3 thèmes -->
+            <div class="theme-switch" role="group" aria-label="Choix du thème d'affichage">
+                <button type="button" class="theme-btn" data-theme="highkey">☀️ Clair</button>
+                <button type="button" class="theme-btn active" data-theme="dark">🌑 Sombre</button>
+                <button type="button" class="theme-btn" data-theme="night">🔴 Nuit</button>
+            </div>
+        </header>
+
+        <!-- Contenu principal -->
+        <main class="app-main">
+            <!-- Zone de recherche et filtres -->
+            <section class="panel-card" aria-label="Recherche et filtres">
+                <div class="field">
+                    <span class="field-icon">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Rechercher (ex: Focus Stacking, Bokeh, RAW, Sunny 16...)"
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clearSearchBtn" class="btn-clear" title="Effacer la recherche" aria-label="Effacer la recherche">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Compteur principal & Bouton Terme aléatoire -->
+                <div class="row-2">
+                    <div class="stat-box primary">
+                        <span class="stat-box-title">Termes affichés</span>
+                        <span id="resultsCounter" class="stat-box-value">135 termes</span>
+                    </div>
+                    <button type="button" id="randomTermBtn" class="btn-secondary">
+                        🎲 Terme aléatoire
+                    </button>
+                </div>
+
+                <!-- Filtres par catégorie -->
+                <div>
+                    <p class="section-label">Catégories techniques</p>
+                    <div id="categoryFilters" class="cat-grid"></div>
+                </div>
+
+                <!-- Index alphabétique -->
+                <div>
+                    <p class="section-label">Index alphabétique</p>
+                    <div id="alphabetFilters" class="alpha-grid"></div>
+                </div>
+
+                <!-- Bouton réinitialiser -->
+                <button type="button" id="resetFiltersBtn" class="btn-action hidden" onclick="resetAllFilters()">
+                    ↺ Réinitialiser tous les filtres
+                </button>
+            </section>
+
+            <!-- Liste des termes -->
+            <section id="termsGrid" class="terms-list" aria-live="polite"></section>
+
+            <!-- État vide -->
+            <div id="emptyState" class="empty-state">
+                <h2 class="tool-item-title" style="margin-bottom: 6px;">Aucun terme trouvé</h2>
+                <p class="tool-item-desc" style="margin-bottom: 14px;">
+                    Aucune entrée ne correspond à votre recherche actuelle. Essayez un autre mot-clé ou réinitialisez les filtres.
+                </p>
+                <button type="button" class="btn-action" onclick="resetAllFilters()">
+                    Afficher tout le lexique
+                </button>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="app-footer">
+            <div class="exif-strip">
+                <span class="exif-tag">f/1.4</span>
+                <span class="exif-tag">1/1000s</span>
+                <span class="exif-tag">ISO 100</span>
+            </div>
+            <div>PHOTO CLUB IMAGE 2000 — RESSOURCE TECHNIQUE INTERACTIVE</div>
+        </footer>
+    </div>
+
+    <!-- Modale Fiche Technique Détaillée -->
+    <div id="termModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                    <span id="modalCategoryBadge" class="cat-badge">Catégorie</span>
+                    <span id="modalEnglishTerm" class="tool-item-en" style="margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">EN</span>
+                </div>
+                <div class="modal-header-actions">
+                    <button type="button" id="copyDefinitionBtn" class="modal-icon-btn" title="Copier la fiche">
+                        📋 <span id="copyBtnText">Copier</span>
+                    </button>
+                    <button type="button" id="closeModalBtn" class="modal-icon-btn" aria-label="Fermer">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div>
+                    <p class="section-label" style="margin:0;">Fiche Technique — Photo Club Image 2000</p>
+                    <h2 id="modalTitle" class="modal-title">Titre du terme</h2>
+                </div>
+
+                <div>
+                    <p class="section-label">Définition technique</p>
+                    <p id="modalDefinition" class="tool-item-desc"></p>
+                </div>
+
+                <div class="modal-practice-box">
+                    <p class="section-label" style="margin:0;">⚡ En pratique & Valeurs typiques</p>
+                    <p id="modalExample" class="tool-item-desc"></p>
+                    <div id="modalSpecs" class="modal-specs-wrap"></div>
+                </div>
+
+                <div id="modalRelatedContainer">
+                    <p class="section-label">Notions associées</p>
+                    <div id="modalRelated" class="modal-related-wrap"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-action" onclick="closeModal()">
+                    Fermer la fiche
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // BASE DE DONNÉES COMPLÈTE : TERMES & TECHNIQUES PHOTOGRAPHIQUES
+        // ==========================================
+        const photoTerms = [
+            {
+                id: "aberration-chromatique",
+                term: "Aberration chromatique",
+                english: "Chromatic Aberration (CA)",
+                category: "Optique & Objectifs",
+                shortDef: "Défaut optique créant des franges colorées (souvent violettes ou vertes) sur les contours à fort contraste.",
+                fullDef: "Phénomène optique causé par la dispersion de la lumière à travers les lentilles d'un objectif. Toutes les longueurs d'onde (couleurs) ne convergent pas exactement au même point focal, générant des liserés colorés indésirables sur les zones de transition entre hautes lumières et ombres.",
+                example: "Visible autour des branches d'arbres se découpant sur un ciel très lumineux à pleine ouverture (f/1.4). Se corrige facilement en post-traitement ou en fermant le diaphragme d'un ou deux crans.",
+                specs: ["Franges pourpres/vertes", "Pleine ouverture", "Correction profil objectif"],
+                related: ["diaphragme", "objectif-apochromatique", "flare", "raw"]
+            },
+            {
+                id: "angle-de-champ",
+                term: "Angle de champ",
+                english: "Angle of View (AoV)",
+                category: "Optique & Objectifs",
+                shortDef: "Portion de la scène capturée par l'objectif, exprimée en degrés et déterminée par la focale et la taille du capteur.",
+                fullDef: "L'angle de champ mesure l'étendue angulaire (horizontale, verticale ou diagonale) de la scène projetée sur le capteur. Plus la longueur focale est courte, plus l'angle de champ est large. À focale égale, un capteur plus grand offre un angle de champ plus vaste.",
+                example: "Un objectif 24mm sur capteur Plein Format offre un angle de champ diagonal d'environ 84° (grand-angle), tandis qu'un 200mm se restreint à 12° (téléobjectif).",
+                specs: ["180° (Fisheye)", "84° (24mm FF)", "46° (50mm FF)", "12° (200mm FF)"],
+                related: ["focale", "plein-format", "facteur-de-recadrage", "grand-angle"]
+            },
+            {
+                id: "aps-c",
+                term: "Capteur APS-C",
+                english: "Advanced Photo System type-C",
+                category: "Capteur & Numérique",
+                shortDef: "Format de capteur numérique plus petit que le plein format, appliquant un facteur de recadrage d'environ 1,5x à 1,6x.",
+                fullDef: "Standard très répandu sur les appareils hybrides et reflex grand public et experts. Mesurant environ 23,5 x 15,6 mm (22,3 x 14,9 mm chez Canon), il offre un excellent compromis entre qualité d'image, compacité du matériel et portée accrue pour les téléobjectifs.",
+                example: "Monter un objectif 50mm sur un boîtier APS-C Nikon ou Sony (1,5x) cadre comme un 75mm en plein format, ce qui le transforme en objectif idéal pour le portrait.",
+                specs: ["~23,5 × 15,6 mm", "Crop factor 1,5x / 1,6x", "Compacité & portée"],
+                related: ["plein-format", "facteur-de-recadrage", "micro-quatre-tiers", "bruit-numerique"]
+            },
+            {
+                id: "autofocus-continu",
+                term: "Autofocus continu (AF-C / AI Servo)",
+                english: "Continuous Autofocus",
+                category: "Matériel",
+                shortDef: "Mode de mise au point automatique qui ajuste constamment le point tant que le déclencheur est maintenu à mi-course.",
+                fullDef: "Indispensable pour la photographie d'action, de sport ou animalière. Le boîtier analyse en temps réel la trajectoire et la vitesse du sujet (souvent assisté par reconnaissance des yeux par IA) pour maintenir une netteté parfaite sur un sujet en mouvement.",
+                example: "Utilisé pour photographier un coureur venant vers l'objectif en mode rafale à 15 images/seconde.",
+                specs: ["AF-C (Sony/Nikon/Fuji)", "AI Servo (Canon)", "Suivi sujet / Œil"],
+                related: ["mise-au-point", "vitesse-obturation", "rafale-burst-mode", "collimateurs"]
+            },
+            {
+                id: "balance-des-blancs",
+                term: "Balance des blancs",
+                english: "White Balance (WB)",
+                category: "Composition & Lumière",
+                shortDef: "Réglage permettant d'ajuster la colorimétrie de l'image afin que les blancs apparaissent neutres quelle que soit la source lumineuse.",
+                fullDef: "Chaque source lumineuse possède une dominante colorée mesurée en degrés Kelvin (chaude/orangée pour une bougie ou un coucher de soleil, froide/bleutée à l'ombre). La balance des blancs compense cette dominante pour restituer des couleurs fidèles ou créer une ambiance créative.",
+                example: "Régler le boîtier sur 'Tungstène' (~3200K) sous un éclairage d'intérieur jaune évite que les visages ne paraissent orange. En RAW, ce réglage est modifiable sans perte.",
+                specs: ["3200K (Tungstène)", "5500K (Lumière du jour)", "6500K (Nuageux)", "7500K (Ombre)"],
+                related: ["temperature-de-couleur", "raw", "charte-de-gris"]
+            },
+            {
+                id: "bague-allonge",
+                term: "Bague-allonge",
+                english: "Extension Tube",
+                category: "Matériel",
+                shortDef: "Tube creux sans lentille placé entre le boîtier et l'objectif pour réduire la distance minimale de mise au point.",
+                fullDef: "Accessoire économique permettant de transformer un objectif classique en optique proxy ou macro. En éloignant l'objectif du capteur, on augmente le rapport de grandissement au prix d'une perte de luminosité et de la perte de la mise au point à l'infini.",
+                example: "Ajouter un jeu de bagues de 12mm + 20mm derrière un 50mm f/1.8 permet de photographier des insectes ou des gouttes d'eau de très près sans acheter d'objectif macro dédié.",
+                specs: ["Sans lentille", "12mm / 20mm / 36mm", "Macro économique"],
+                related: ["macrophotographie", "distance-minimale-map", "tirage-mecanique"]
+            },
+            {
+                id: "bokeh",
+                term: "Bokeh",
+                english: "Bokeh (du japonais 'boke' = flou)",
+                category: "Optique & Objectifs",
+                shortDef: "Qualité esthétique et rendu des zones floues d'une photographie, notamment en arrière-plan.",
+                fullDef: "Terme d'origine japonaise désignant non pas la quantité de flou, mais son aspect visuel : douceur des transitions, forme des disques lumineux (cercles parfaits ou polygones selon le nombre de lamelles du diaphragme) et absence de contours nerveux.",
+                example: "Un objectif 85mm ouvert à f/1.4 avec un diaphragme circulaire à 11 lamelles produit un bokeh crémeux transformant les guirlandes lumineuses en ronds doux.",
+                specs: ["Grande ouverture (f/1.2 - f/2.8)", "Longue focale", "Lamelles circulaires"],
+                related: ["ouverture", "profondeur-de-champ", "diaphragme", "focale"]
+            },
+            {
+                id: "bracketing",
+                term: "Bracketing (Fourchette d'exposition)",
+                english: "Exposure Bracketing (AEB)",
+                category: "Techniques Photo",
+                shortDef: "Technique consistant à prendre plusieurs photos successives de la même scène avec des réglages différents (souvent l'exposition).",
+                fullDef: "Le boîtier capture automatiquement une série de clichés (généralement 3, 5 ou 7 vues) : une exposée normalement, une ou plusieurs sous-exposées (pour préserver les hautes lumières) et une ou plusieurs surexposées (pour détailler les ombres). Utilisé comme base pour le HDR.",
+                example: "En photo immobilière ou de paysage face au soleil, un bracketing de 3 vues à -2 IL, 0 IL et +2 IL permet de fusionner une image parfaitement équilibrée.",
+                specs: ["3 à 7 vues", "Écart ±1 IL à ±3 IL", "Base pour fusion HDR"],
+                related: ["hdr", "plage-dynamique", "exposition", "il-ev"]
+            },
+            {
+                id: "bruit-numerique",
+                term: "Bruit numérique",
+                english: "Digital Noise",
+                category: "Capteur & Numérique",
+                shortDef: "Granulation parasite et points colorés aléatoires apparaissant sur l'image, surtout en basse lumière à haute sensibilité ISO.",
+                fullDef: "Lorsque le signal électrique capté par les photosites est faible (obscurité) et fortement amplifié (ISO élevés), des interférences électroniques génèrent du bruit de luminance (grain monochrome) et du bruit de chrominance (pixels colorés parasites).",
+                example: "Une photo prise de nuit à ISO 12 800 sur un petit capteur présentera un bruit marqué dans les zones sombres du ciel, atténuable par des logiciels de débruitage IA.",
+                specs: ["Luminance & Chrominance", "Lié aux hauts ISO", "Taille des photosites"],
+                related: ["iso", "photosite", "plein-format", "raw"]
+            },
+            {
+                id: "capteur-cmos",
+                term: "Capteur CMOS / BSI",
+                english: "Complementary Metal-Oxide-Semiconductor",
+                category: "Capteur & Numérique",
+                shortDef: "Composant électronique photosensible qui convertit les photons de lumière en signal électrique numérique.",
+                fullDef: "Cœur numérique de l'appareil photo remplaçant la pellicule argentique. Les capteurs modernes dits 'rétroéclairés' (BSI - Back-Side Illuminated) placent les circuits électroniques derrière la couche photosensible pour capter davantage de lumière et réduire le bruit.",
+                example: "Les capteurs empilés (Stacked CMOS) permettent une lecture ultra-rapide des données, éliminant l'effet de Rolling Shutter en vidéo et rafale silencieuse.",
+                specs: ["BSI (Rétroéclairé)", "Stacked (Empilé)", "Filtre de Bayer"],
+                related: ["photosite", "plein-format", "aps-c", "rolling-shutter"]
+            },
+            {
+                id: "charte-de-gris",
+                term: "Charte de gris neutre 18%",
+                english: "18% Gray Card",
+                category: "Exposition",
+                shortDef: "Surface de référence réfléchissant exactement 18% de la lumière, utilisée pour calibrer l'exposition et la balance des blancs.",
+                fullDef: "Les posemètres des appareils photo sont calibrés pour exposer chaque scène comme si elle avait une réflectance moyenne de 18%. Placer une charte grise dans la lumière du sujet permet d'obtenir une exposition parfaite et de neutraliser toute dominante colorée d'un simple clic.",
+                example: "Indispensable en studio mode ou photographie culinaire pour garantir que les couleurs des vêtements ou des plats soient 100% fidèles à la réalité.",
+                specs: ["Réflectance 18%", "Calibration WB & Expo", "Pipette neutre en RAW"],
+                related: ["balance-des-blancs", "posemetre", "mesure-spot"]
+            },
+            {
+                id: "cercle-de-confusion",
+                term: "Cercle de confusion",
+                english: "Circle of Confusion (CoC)",
+                category: "Optique & Objectifs",
+                shortDef: "Diamètre maximal d'un point lumineux projeté sur le capteur en dessous duquel l'œil humain le perçoit encore comme net.",
+                fullDef: "En optique, un seul plan est mathématiquement net. Les points situés légèrement devant ou derrière forment de minuscules disques flous. Tant que ces disques restent inférieurs au cercle de confusion (environ 0,03 mm en plein format), l'image paraît nette : cela définit la profondeur de champ.",
+                example: "La valeur du cercle de confusion sert de base mathématique au calcul de la distance hyperfocale et des échelles de profondeur de champ gravées sur les objectifs.",
+                specs: ["~0,030 mm (Plein Format)", "~0,019 mm (APS-C)", "Base calcul netteté"],
+                related: ["profondeur-de-champ", "hyperfocale", "mise-au-point"]
+            },
+            {
+                id: "claire-voie-high-key",
+                term: "High Key (Clair-obscur inversé)",
+                english: "High Key Lighting",
+                category: "Techniques Photo",
+                shortDef: "Technique et style photographique dominés par des tons très clairs, lumineux et doux, avec très peu d'ombres marquées.",
+                fullDef: "Le High Key consiste à illuminer généreusement le sujet et l'arrière-plan afin que l'histogramme soit fortement décalé vers la droite, sans pour autant brûler les détails essentiels du sujet. Il évoque la pureté, la légèreté, la mode ou la beauté.",
+                example: "Un portrait beauté réalisé sur fond blanc surexposé avec deux boîtes à lumière douces de face, mettant uniquement en valeur les yeux et les lèvres du modèle.",
+                specs: ["Histogramme à droite", "Lumière douce & enveloppante", "Peu de contraste"],
+                related: ["low-key", "histogramme", "lumiere-douce", "exposition"]
+            },
+            {
+                id: "collimateurs",
+                term: "Collimateurs autofocus",
+                english: "AF Points",
+                category: "Matériel",
+                shortDef: "Points ou zones visibles dans le viseur indiquant l'endroit précis où l'appareil effectue la mise au point.",
+                fullDef: "Sur les hybrides modernes, des milliers de points à détection de phase couvrent quasi 100% du capteur, permettant de verrouiller un sujet n'importe où dans le cadre (même tout au bord) sans avoir à recadrer après avoir fait le point.",
+                example: "Utiliser un collimateur 'Spot flexible' de petite taille pour faire le point précisément sur l'œil d'un oiseau caché derrière des branchages.",
+                specs: ["Détection de phase", "Couverture jusqu'à 100%", "Zone / Spot / Suivi"],
+                related: ["autofocus-continu", "mise-au-point", "profondeur-de-champ"]
+            },
+            {
+                id: "contre-jour",
+                term: "Contre-jour",
+                english: "Backlighting",
+                category: "Composition & Lumière",
+                shortDef: "Situation d'éclairage où la source lumineuse principale se trouve derrière le sujet, face à l'objectif.",
+                fullDef: "Le contre-jour crée un fort contraste entre l'arrière-plan lumineux et le sujet plongé dans l'ombre. Bien maîtrisé, il dessine un liseré lumineux (rim light) autour des cheveux ou des contours du sujet, ou permet de créer des silhouettes graphiques.",
+                example: "Photographier un portrait à l'heure dorée avec le soleil derrière le modèle en utilisant la correction d'exposition (+1,5 IL) ou un réflecteur pour déboucher le visage.",
+                specs: ["Liseré lumineux (Rim light)", "Effet silhouette", "Risque de flare"],
+                related: ["flare", "correction-exposition", "mesure-spot", "heure-doree"]
+            },
+            {
+                id: "correction-exposition",
+                term: "Correction d'exposition",
+                english: "Exposure Compensation (+/- EV)",
+                category: "Exposition",
+                shortDef: "Molette ou réglage permettant d'éclaircir (+) ou d'assombrir (-) manuellement l'exposition calculée par l'appareil.",
+                fullDef: "En modes semi-automatiques (Priorité Ouverture A/Av ou Priorité Vitesse S/Tv), l'appareil cherche toujours un gris moyen. La correction d'exposition permet au photographe de reprendre le contrôle créatif ou de corriger les pièges lumineux (neige, nuit).",
+                example: "Sur une piste de ski enneigée, l'appareil rend la neige grise. Appliquer une correction de +1,3 IL ou +1,7 IL permet de restituer un blanc éclatant.",
+                specs: ["Plage -5 IL à +5 IL", "Paliers de 1/3 IL", "Indispensable en Av/Tv"],
+                related: ["il-ev", "posemetre", "exposition", "charte-de-gris"]
+            },
+            {
+                id: "courbe-des-tonalites",
+                term: "Courbe des tonalités",
+                english: "Tone Curve",
+                category: "Post-traitement",
+                shortDef: "Outil graphique de retouche permettant d'ajuster avec précision la luminosité et le contraste sur chaque plage de tons.",
+                fullDef: "Représentée par une diagonale allant des noirs absolus (en bas à gauche) aux blancs purs (en haut à droite), la courbe permet de manipuler séparément les ombres, les tons moyens et les hautes lumières, ou même chaque couche couleur (RVB).",
+                example: "Dessiner une légère courbe en 'S' augmente le contraste global de l'image, tandis que remonter légèrement le point tout en bas à gauche donne un rendu 'mat' ou argentique délavé.",
+                specs: ["Noirs / Ombres / Tons moyens / Blancs", "Courbe en S (Contraste)", "Canaux RVB"],
+                related: ["histogramme", "plage-dynamique", "raw", "claire-voie-high-key"]
+            },
+            {
+                id: "diaphragme",
+                term: "Diaphragme",
+                english: "Aperture Blades / Iris",
+                category: "Optique & Objectifs",
+                shortDef: "Mécanisme composé de lamelles mobiles situé dans l'objectif qui régule la quantité de lumière atteignant le capteur.",
+                fullDef: "À l'image de l'iris de l'œil humain, le diaphragme s'ouvre ou se ferme pour moduler le flux lumineux. Le nombre de lamelles (généralement entre 5 et 11) et leur courbure influencent directement la rondeur du bokeh et la forme des étoiles autour des sources lumineuses ponctuelles.",
+                example: "Un diaphragme à 9 lamelles fermé à f/16 transformera les lampadaires nocturnes en étoiles à 18 branches bien définies (effet Sunstar).",
+                specs: ["5 à 11+ lamelles", "Contrôle flux & PdC", "Effet étoile à f/16"],
+                related: ["ouverture", "bokeh", "profondeur-de-champ", "diffraction"]
+            },
+            {
+                id: "diffraction",
+                term: "Diffraction optique",
+                english: "Optical Diffraction",
+                category: "Optique & Objectifs",
+                shortDef: "Perte globale de netteté et de piqué apparaissant lorsque l'on ferme excessivement le diaphragme (ex: f/16, f/22).",
+                fullDef: "Lorsque l'ouverture devient minuscule, les rayons lumineux frôlent les bords des lamelles du diaphragme et sont déviés, s'étalant sur le capteur au lieu de converger en un point précis. L'image perd alors en micro-contraste et en piqué.",
+                example: "En paysage, on préfère souvent f/8 ou f/11 plutôt que f/22 afin d'obtenir une grande profondeur de champ tout en évitant la baisse de netteté due à la diffraction.",
+                specs: ["Apparaît dès f/11 - f/16", "Baisse du piqué", "Plus précoce sur petits capteurs"],
+                related: ["diaphragme", "pique", "ouverture", "profondeur-de-champ"]
+            },
+            {
+                id: "distance-hyperfocale",
+                term: "Distance hyperfocale",
+                english: "Hyperfocal Distance",
+                category: "Techniques Photo",
+                shortDef: "Technique et distance de mise au point offrant la plus grande profondeur de champ possible, de la moitié de cette distance jusqu'à l'infini.",
+                fullDef: "Technique reine de la photographie de paysage et de rue. Au lieu de faire le point sur l'infini (ce qui gaspille une partie de la profondeur de champ derrière l'horizon), on fait le point à la distance hyperfocale calculée selon la focale et l'ouverture.",
+                example: "Avec un 24mm fermé à f/11 sur capteur Plein Format, l'hyperfocale se situe à environ 1,75 mètre : tout sera net de 0,88 mètre jusqu'aux montagnes à l'infini.",
+                specs: ["Netteté de H/2 à l'infini", "Idéal paysage & rue", "Dépend focale & f/"],
+                related: ["hyperfocale", "profondeur-de-champ", "cercle-de-confusion", "grand-angle"]
+            },
+            {
+                id: "distance-minimale-map",
+                term: "Distance minimale de mise au point",
+                english: "Minimum Focusing Distance (MFD)",
+                category: "Optique & Objectifs",
+                shortDef: "Distance la plus courte entre le plan du capteur et le sujet à laquelle un objectif est capable de faire le point.",
+                fullDef: "Mesurée à partir du plan focal (marqué par le symbole Փ sur le dessus du boîtier) et non de la lentille frontale. Si le sujet est plus proche que cette distance, l'autofocus patine et l'image reste floue.",
+                example: "Un téléobjectif 70-200mm a souvent une distance minimale de 0,85 m à 1,2 m, tandis qu'un objectif macro dédié peut descendre à 0,25 m.",
+                specs: ["Mesurée depuis le capteur (Փ)", "Détermine le grossissement", "Réductible via bague-allonge"],
+                related: ["macrophotographie", "bague-allonge", "mise-au-point"]
+            },
+            {
+                id: "distorsion-optique",
+                term: "Distorsion optique",
+                english: "Lens Distortion",
+                category: "Optique & Objectifs",
+                shortDef: "Déformation géométrique des lignes droites par un objectif, créant un effet bombé (barillet) ou pincé (coussinet).",
+                fullDef: "Défaut géométrique fréquent sur les zooms et objectifs grand-angles. La distorsion en barillet courbe les lignes vers l'extérieur (effet tonneau), tandis que la distorsion en coussinet les incurve vers le centre.",
+                example: "En photo d'architecture, un objectif à décentrement (Tilt-Shift) ou une correction logicielle permet de redresser les façades d'immeubles déformées.",
+                specs: ["En barillet (Grand-angle)", "En coussinet (Téléobjectif)", "En moustache (Complexe)"],
+                related: ["grand-angle", "aberration-chromatique", "vignettage", "tilt-shift"]
+            },
+            {
+                id: "echantillonnage-couleurs",
+                term: "Profondeur de couleur (Bits)",
+                english: "Bit Depth (8-bit, 12-bit, 14-bit, 16-bit)",
+                category: "Capteur & Numérique",
+                shortDef: "Nombre de nuances tonales qu'un fichier image peut enregistrer pour chaque canal de couleur (Rouge, Vert, Bleu).",
+                fullDef: "Un fichier JPEG 8 bits encode 256 nuances par canal (16,7 millions de couleurs). Un fichier RAW 14 bits encode 16 384 nuances par canal (4 398 milliards de couleurs), permettant des retouches intenses sans créer d'effet d'escalier (banding) dans les dégradés.",
+                example: "Retoucher un ciel bleu dégradé sur un JPEG 8 bits fait vite apparaître des bandes de couleur disgracieuses, alors qu'un RAW 14 bits conserve un dégradé parfaitement lisse.",
+                specs: ["JPEG = 8 bits (16,7M couleurs)", "RAW = 12 à 16 bits", "Évite le banding"],
+                related: ["raw", "jpeg", "plage-dynamique", "histogramme"]
+            },
+            {
+                id: "exposition",
+                term: "Exposition",
+                english: "Exposure",
+                category: "Exposition",
+                shortDef: "Quantité totale de lumière reçue par le capteur lors de la prise de vue, régie par le triangle d'exposition.",
+                fullDef: "Une exposition équilibrée permet de capturer des détails aussi bien dans les zones sombres que dans les zones claires. Elle résulte de l'équilibre entre trois paramètres fondamentaux : l'ouverture du diaphragme, la vitesse d'obturation et la sensibilité ISO.",
+                example: "Une photo trop sombre est dite 'sous-exposée' (ombres bouchées) ; une photo trop claire est dite 'surexposée' (hautes lumières brûlées).",
+                specs: ["Triangle : f/ + Vitesse + ISO", "Mesurée en IL (EV)", "Contrôlée via histogramme"],
+                related: ["triangle-exposition", "ouverture", "vitesse-obturation", "iso"]
+            },
+            {
+                id: "facteur-de-recadrage",
+                term: "Facteur de recadrage (Crop Factor)",
+                english: "Crop Factor",
+                category: "Capteur & Numérique",
+                shortDef: "Coefficient multiplicateur permettant de comparer l'angle de champ d'un capteur donné à celui d'un capteur Plein Format 24×36.",
+                fullDef: "Un capteur plus petit que le 24×36 ne capture que la partie centrale du cercle d'image projeté par l'objectif. Ce recadrage donne l'impression de 'zoomer' davantage dans l'image, multipliant la focale apparente (et la profondeur de champ) par ce coefficient.",
+                example: "Sur un capteur Micro 4/3 (facteur 2x), un téléobjectif 150mm offre le même cadrage étroit qu'un 300mm sur un boîtier Plein Format.",
+                specs: ["Plein Format = 1,0x", "APS-C = 1,5x (1,6x Canon)", "Micro 4/3 = 2,0x"],
+                related: ["aps-c", "plein-format", "micro-quatre-tiers", "angle-de-champ"]
+            },
+            {
+                id: "file-panning",
+                term: "Filé photographique (Panning)",
+                english: "Panning",
+                category: "Techniques Photo",
+                shortDef: "Technique consistant à suivre un sujet en mouvement avec l'appareil tout en utilisant une vitesse d'obturation lente.",
+                fullDef: "En déplaçant l'appareil à la même vitesse angulaire que le sujet mobile pendant l'exposition, le sujet reste net tandis que l'arrière-plan fixe se transforme en traînées horizontales dynamiques, donnant une forte sensation de vitesse.",
+                example: "Photographier une voiture de course ou un cycliste avec une vitesse entre 1/30s et 1/60s en accompagnant fluidement son mouvement.",
+                specs: ["Vitesse lente (1/15s - 1/60s)", "Suivi fluide du sujet", "Stabilisation mode 2 (axe vertical)"],
+                related: ["vitesse-obturation", "pose-longue", "stabilisation-image"]
+            },
+            {
+                id: "filtre-nd",
+                term: "Filtre ND (Densité Neutre)",
+                english: "Neutral Density Filter",
+                category: "Matériel",
+                shortDef: "Verre teinté gris placé devant l'objectif pour réduire uniformément la quantité de lumière entrant sans altérer les couleurs.",
+                fullDef: "Agissant comme des 'lunettes de soleil' pour l'objectif, le filtre ND permet d'utiliser des vitesses d'obturation très lentes en plein jour (pour flouter l'eau ou les nuages) ou de garder une très grande ouverture (f/1.4) sous un soleil de plomb.",
+                example: "Un filtre ND1000 réduit la lumière de 10 diaphragmes (10 stops), transformant une pose de 1/60s en une pose longue de 15 secondes en plein après-midi.",
+                specs: ["ND8 (3 stops)", "ND64 (6 stops)", "ND1000 (10 stops)"],
+                related: ["pose-longue", "vitesse-obturation", "filtre-polarisant", "ouverture"]
+            },
+            {
+                id: "filtre-polarisant",
+                term: "Filtre polarisant circulaire (CPL)",
+                english: "Circular Polarizer Filter",
+                category: "Matériel",
+                shortDef: "Filtre rotatif éliminant les reflets parasites sur les surfaces non métalliques et saturant les couleurs du ciel et du feuillage.",
+                fullDef: "En tournant la bague du filtre, on bloque les ondes lumineuses polarisées réfléchies par l'eau, le verre ou la végétation humide. Il permet de voir à travers la surface d'un lac et d'obtenir un bleu du ciel profond sans retouche.",
+                example: "Efficacité maximale lorsque l'on photographie à un angle de 90° par rapport au soleil. Absorbe environ 1 à 1,5 IL de lumière.",
+                specs: ["Supprime les reflets", "Sature ciel & végétation", "Angle optimal 90° du soleil"],
+                related: ["filtre-nd", "lumiere-dure", "exposition"]
+            },
+            {
+                id: "flare",
+                term: "Flare (Facteur de flare)",
+                english: "Lens Flare",
+                category: "Optique & Objectifs",
+                shortDef: "Voile lumineux ou taches géométriques colorées causés par des réflexions internes entre les lentilles face à une source intense.",
+                fullDef: "Lorsqu'une lumière puissante (soleil, projecteur) frappe directement la lentille frontale, une partie de la lumière rebondit entre les différents éléments optiques. Cela peut faire chuter le contraste global ou créer des artefacts artistiques recherchés en portrait.",
+                example: "L'utilisation d'un pare-soleil ou des traitements multicouches modernes (nano-cristaux) permet de réduire considérablement le flare indésirable.",
+                specs: ["Contre-jour direct", "Voile ou halos polygonaux", "Réduit par le pare-soleil"],
+                related: ["contre-jour", "pare-soleil", "aberration-chromatique"]
+            },
+            {
+                id: "focale",
+                term: "Longueur focale",
+                english: "Focal Length (mm)",
+                category: "Optique & Objectifs",
+                shortDef: "Distance en millimètres entre le centre optique de l'objectif et le capteur, déterminant le grossissement et l'angle de champ.",
+                fullDef: "Caractéristique principale d'un objectif. Une focale courte (14mm-35mm) embrasse un large panorama ; une focale standard (50mm) approche la vision humaine ; une longue focale (85mm-600mm) rapproche les sujets lointains et compresse les plans.",
+                example: "Un objectif à focale fixe (ex: 35mm) ne zoome pas mais offre souvent une meilleure qualité optique et une plus grande ouverture qu'un zoom (ex: 24-70mm).",
+                specs: ["< 35mm : Grand-angle", "50mm : Standard", "> 70mm : Téléobjectif"],
+                related: ["angle-de-champ", "grand-angle", "teleobjectif", "bokeh"]
+            },
+            {
+                id: "grand-angle",
+                term: "Objectif Grand-Angle",
+                english: "Wide-Angle Lens",
+                category: "Optique & Objectifs",
+                shortDef: "Objectif à courte focale (généralement ≤ 35mm en plein format) offrant un large champ de vision et une grande profondeur de champ.",
+                fullDef: "Le grand-angle permet d'englober un vaste décor même avec peu de recul. Il accentue la perspective en éloignant visuellement l'arrière-plan et en donnant de l'ampleur au premier plan.",
+                example: "Le 16-35mm est l'objectif de prédilection pour la photographie d'architecture, d'intérieur, de paysage grandiose et d'astrophotographie.",
+                specs: ["14mm à 35mm (FF)", "Accentue la perspective", "Grande profondeur de champ"],
+                related: ["focale", "angle-de-champ", "distorsion-optique", "distance-hyperfocale"]
+            },
+            {
+                id: "hdr",
+                term: "HDR (Plage dynamique étendue)",
+                english: "High Dynamic Range",
+                category: "Techniques Photo",
+                shortDef: "Technique fusionnant plusieurs expositions d'une même scène pour conserver des détails simultanément dans les ombres profondes et les hautes lumières.",
+                fullDef: "Lorsque le contraste d'une scène dépasse les capacités du capteur (ex: intérieur d'une église avec vue sur un vitrail ensoleillé), le HDR combine les données d'un bracketing d'exposition en un seul fichier 32 bits riche en informations.",
+                example: "Fusionner 3 fichiers RAW (-2, 0, +2 IL) dans Lightroom permet d'obtenir un rendu naturel sans zones blanches brûlées ni noirs bouchés.",
+                specs: ["Fusion de bracketing", "Étend la dynamique", "Évite les hautes lumières brûlées"],
+                related: ["bracketing", "plage-dynamique", "histogramme", "raw"]
+            },
+            {
+                id: "heure-bleue",
+                term: "Heure bleue",
+                english: "Blue Hour",
+                category: "Composition & Lumière",
+                shortDef: "Période crépusculaire juste avant le lever du soleil ou juste après son coucher où le ciel prend une teinte bleu profond.",
+                fullDef: "Durant environ 20 à 40 minutes, le soleil est sous l'horizon mais éclaire encore indirectement la haute atmosphère. La lumière ambiante est douce, froide et s'équilibre harmonieusement avec les éclairages artificiels chauds des villes.",
+                example: "Moment idéal pour la photographie urbaine et d'architecture : les bâtiments éclairés en jaune/orange contrastent magnifiquement avec le ciel bleu cobalt.",
+                specs: ["20-40 min après coucher", "Contraste chaud / froid", "Trépied recommandé"],
+                related: ["heure-doree", "pose-longue", "balance-des-blancs"]
+            },
+            {
+                id: "heure-doree",
+                term: "Heure dorée (Golden Hour)",
+                english: "Golden Hour",
+                category: "Composition & Lumière",
+                shortDef: "Première heure après le lever du soleil et dernière heure avant son coucher, offrant une lumière chaude, rasante et très douce.",
+                fullDef: "Lorsque le soleil est bas sur l'horizon, ses rayons traversent une couche plus épaisse d'atmosphère, filtrant les longueurs d'onde bleues. La lumière devient dorée, enveloppante et projette de longues ombres douces qui sculptent les reliefs et flattent la peau.",
+                example: "Les photographes de portrait et de paysage planifient presque toujours leurs séances extérieures autour de l'heure dorée pour sublimer la lumière naturelle.",
+                specs: ["Soleil bas (< 6°)", "Lumière chaude & rasante", "Ombres longues et douces"],
+                related: ["heure-bleue", "contre-jour", "lumiere-douce", "temperature-de-couleur"]
+            },
+            {
+                id: "histogramme",
+                term: "Histogramme",
+                english: "Histogram",
+                category: "Exposition",
+                shortDef: "Graphique statistique représentant la répartition des pixels d'une image selon leur luminosité, du noir pur (gauche) au blanc pur (droite).",
+                fullDef: "Outil d'analyse objectif bien plus fiable que l'écran LCD de l'appareil. L'axe horizontal représente les tonalités (0 = noir, 255 = blanc) et l'axe vertical le nombre de pixels. Si la courbe bute contre le bord droit, des hautes lumières sont irrémédiablement brûlées ('écrêtées').",
+                example: "Surveiller l'histogramme sur le terrain permet de vérifier immédiatement qu'aucun détail n'est perdu dans les nuages clairs ou les ombres sombres.",
+                specs: ["Gauche : Noirs / Ombres", "Centre : Tons moyens", "Droite : Hautes lumières / Blancs"],
+                related: ["exposition", "plage-dynamique", "claire-voie-high-key", "low-key"]
+            },
+            {
+                id: "hyperfocale",
+                term: "Hyperfocale",
+                english: "Hyperfocal",
+                category: "Optique & Objectifs",
+                shortDef: "Réglage de mise au point maximisant la zone de netteté globale de l'avant-plan jusqu'à l'horizon.",
+                fullDef: "En utilisant la distance hyperfocale, le photographe optimise l'optique pour que tout sujet situé entre la moitié de cette distance et l'infini soit parfaitement net. Très utilisé en reportage de rue avec mise au point manuelle (zone focusing).",
+                example: "En photo de rue avec un 28mm réglé à f/8 et mis au point à 3 mètres, le photographe n'a plus besoin d'autofocus : tout est net de 1,5 m à l'infini.",
+                specs: ["Zone focusing", "Netteté maximale", "Photo de rue & paysage"],
+                related: ["distance-hyperfocale", "profondeur-de-champ", "cercle-de-confusion"]
+            },
+            {
+                id: "il-ev",
+                term: "IL / EV (Indice de Lumination)",
+                english: "Exposure Value (EV / Stop)",
+                category: "Exposition",
+                shortDef: "Unité logarithmique mesurant l'exposition : ajouter +1 IL double la quantité de lumière, retirer -1 IL la divise par deux.",
+                fullDef: "L'Indice de Lumination (ou 'Stop' en anglais) unifie les trois réglages du triangle d'exposition. Passer de f/2.8 à f/4 (-1 IL), de 1/500s à 1/1000s (-1 IL) ou de ISO 400 à ISO 200 (-1 IL) produit exactement la même réduction de lumière de moitié.",
+                example: "Si votre photo est exposée à f/4, 1/250s, ISO 400, vous pouvez conserver exactement la même exposition en passant à f/2.8 (+1 IL) et 1/500s (-1 IL).",
+                specs: ["+1 IL = 2× plus de lumière", "-1 IL = 2× moins de lumière", "Équivalence f/ / Vitesse / ISO"],
+                related: ["triangle-exposition", "exposition", "correction-exposition"]
+            },
+            {
+                id: "iso",
+                term: "Sensibilité ISO",
+                english: "ISO Sensitivity",
+                category: "Exposition",
+                shortDef: "Amplification électronique du signal reçu par le capteur, permettant de photographier en basse lumière au prix d'une hausse du bruit.",
+                fullDef: "Hérité de la sensibilité chimique des pellicules argentiques (ASA/ISO), le réglage ISO numérique amplifie le signal électrique issu des photosites. La valeur de base ('ISO natif', souvent ISO 100) offre la meilleure plage dynamique et l'image la plus propre.",
+                example: "En plein soleil, on reste à ISO 100. En intérieur sans flash ou lors d'un concert, on monte à ISO 3200 ou 6400 pour conserver une vitesse d'obturation suffisamment rapide.",
+                specs: ["ISO 100 (Natif, qualité max)", "ISO 400-1600 (Intérieur)", "ISO 3200+ (Nuit / Action)"],
+                related: ["triangle-exposition", "bruit-numerique", "exposition", "plage-dynamique"]
+            },
+            {
+                id: "jpeg",
+                term: "Format JPEG",
+                english: "Joint Photographic Experts Group",
+                category: "Capteur & Numérique",
+                shortDef: "Format d'image compressé et traité directement par le processeur de l'appareil, prêt à l'emploi mais limité en retouche.",
+                fullDef: "Lorsqu'un appareil enregistre en JPEG, il applique immédiatement la balance des blancs, le contraste, la saturation et la netteté, puis compresse le fichier en 8 bits en supprimant les données jugées superflues. Léger et universel, il tolère mal les retouches poussées.",
+                example: "Idéal pour les journalistes sportifs devant envoyer leurs images instantanément à une rédaction sans passer par un ordinateur.",
+                specs: ["Fichier 8 bits compressé", "Léger & universel", "Traitement boîtier intégré"],
+                related: ["raw", "echantillonnage-couleurs", "balance-des-blancs"]
+            },
+            {
+                id: "lignes-de-force",
+                term: "Lignes directrices (Lignes de fuite)",
+                english: "Leading Lines",
+                category: "Composition & Lumière",
+                shortDef: "Éléments géométriques naturels ou architecturaux utilisés dans le cadre pour guider naturellement le regard du spectateur vers le sujet.",
+                fullDef: "Routes, rivières, clôtures, rails, escaliers ou ombres projetées : les lignes directrices créent une sensation de profondeur en trois dimensions dans une image plate et dirigent l'œil vers le point d'intérêt principal.",
+                example: "Utiliser un ponton en bois partant du coin inférieur gauche de l'image pour mener le regard vers un bateau ou un coucher de soleil à l'horizon.",
+                specs: ["Diagonales dynamiques", "Crée de la profondeur", "Guide l'œil vers le sujet"],
+                related: ["regle-des-tiers", "point-de-fuite", "grand-angle"]
+            },
+            {
+                id: "low-key",
+                term: "Low Key (Clair-obscur)",
+                english: "Low Key Lighting",
+                category: "Techniques Photo",
+                shortDef: "Technique et style photographique dominés par des tons sombres, des ombres profondes et des contrastes dramatiques.",
+                fullDef: "À l'opposé du High Key, le Low Key plonge la majorité de la scène dans l'obscurité pour n'éclairer sélectivement que les contours ou une partie du sujet. Ce style évoque le mystère, l'intimité, la force ou le drame.",
+                example: "Un portrait en studio éclairé par une seule source latérale équipée d'une grille nid d'abeille sur fond noir, ne révélant que la moitié du visage.",
+                specs: ["Histogramme à gauche", "Ombres profondes", "Éclairage directionnel"],
+                related: ["claire-voie-high-key", "histogramme", "lumiere-dure", "exposition"]
+            },
+            {
+                id: "lumiere-douce",
+                term: "Lumière douce (Diffuse)",
+                english: "Soft Light",
+                category: "Composition & Lumière",
+                shortDef: "Éclairage aux transitions graduelles et sans ombres marquées, produit par une source lumineuse large par rapport au sujet.",
+                fullDef: "Plus la source lumineuse est grande et proche du sujet (ciel nuageux, grande boîte à lumière, fenêtre avec voilage), plus les rayons arrivent sous des angles variés, enveloppant le sujet et adoucissant les textures.",
+                example: "Un ciel couvert agit comme une immense boîte à lumière naturelle, parfaite pour réaliser des portraits flatteurs sans que les modèles ne plissent les yeux.",
+                specs: ["Source large / proche", "Ombres très douces", "Flatteuse pour la peau"],
+                related: ["lumiere-dure", "heure-doree", "claire-voie-high-key"]
+            },
+            {
+                id: "lumiere-dure",
+                term: "Lumière dure (Directionnelle)",
+                english: "Hard Light",
+                category: "Composition & Lumière",
+                shortDef: "Éclairage direct créant des ombres nettes, tranchées et un fort contraste, produit par une source petite ou lointaine.",
+                fullDef: "Le soleil de midi sans nuage ou un flash cobra nu sans diffuseur sont des sources ponctuelles qui projettent des ombres aux bords nets. La lumière dure fait ressortir les textures, les reliefs et donne un caractère graphique ou nerveux.",
+                example: "Utilisée en photographie de rue pour jouer avec les ombres géométriques projetées par les passants et les bâtiments.",
+                specs: ["Source petite / lointaine", "Ombres nettes et dures", "Accentue les textures"],
+                related: ["lumiere-douce", "low-key", "filtre-polarisant"]
+            },
+            {
+                id: "macrophotographie",
+                term: "Macrophotographie",
+                english: "Macro Photography",
+                category: "Techniques Photo",
+                shortDef: "Technique et discipline permettant de capturer des sujets minuscules à un rapport de grandissement d'au moins 1:1.",
+                fullDef: "Au rapport 1:1 (taille réelle), un insecte mesurant 1 cm projettera une image de 1 cm sur le capteur. La macrophotographie exige une précision extrême car la profondeur de champ se réduit parfois à moins d'un millimètre.",
+                example: "Photographier les facettes de l'œil d'une libellule ou les cristaux d'un flocon de neige avec un objectif 100mm Macro f/2.8.",
+                specs: ["Rapport ≥ 1:1", "PdC ultra-fine (< 1 mm)", "Mise au point manuelle"],
+                related: ["bague-allonge", "distance-minimale-map", "profondeur-de-champ", "focus-stacking"]
+            },
+            {
+                id: "mesure-spot",
+                term: "Mesure spot (Mesure ponctuelle)",
+                english: "Spot Metering",
+                category: "Exposition",
+                shortDef: "Mode de mesure de la lumière qui calcule l'exposition uniquement sur une minuscule zone (1% à 3% du cadre).",
+                fullDef: "Contrairement à la mesure matricielle/évaluative qui analyse toute la scène, la mesure spot ignore l'arrière-plan pour n'exposer correctement que le point précis visé (souvent lié au collimateur actif).",
+                example: "Indispensable lors d'un spectacle où un chanteur est éclairé par un projecteur unique au milieu d'une scène plongée dans le noir total.",
+                specs: ["1% à 3% du cadre", "Ignore l'arrière-plan", "Idéal fort contre-jour"],
+                related: ["posemetre", "contre-jour", "exposition", "charte-de-gris"]
+            },
+            {
+                id: "micro-quatre-tiers",
+                term: "Capteur Micro 4/3 (MFT)",
+                english: "Micro Four Thirds",
+                category: "Capteur & Numérique",
+                shortDef: "Format de capteur hybride (17,3 × 13 mm) développé par Olympus/OM System et Panasonic avec un facteur de recadrage de 2x.",
+                fullDef: "Ce standard ouvert privilégie la légèreté, la compacité des boîtiers et des objectifs ainsi qu'une stabilisation mécanique exceptionnelle. Le facteur 2x double la portée apparente des téléobjectifs.",
+                example: "Un objectif 300mm Micro 4/3 offre le cadrage d'un 600mm Plein Format tout en tenant facilement dans un petit sac à dos de randonnée.",
+                specs: ["17,3 × 13,0 mm", "Crop factor 2,0x", "Ratio natif 4:3"],
+                related: ["facteur-de-recadrage", "aps-c", "plein-format", "stabilisation-image"]
+            },
+            {
+                id: "mise-au-point",
+                term: "Mise au point (MaP)",
+                english: "Focusing",
+                category: "Optique & Objectifs",
+                shortDef: "Réglage de la distance des lentilles de l'objectif afin de rendre le sujet principal parfaitement net sur le plan du capteur.",
+                fullDef: "La mise au point peut être automatique (AF - Autofocus) ou manuelle (MF - Manual Focus, via la bague de l'objectif, souvent aidée par le 'Focus Peaking' sur les hybrides). Elle définit l'emplacement exact du plan de netteté.",
+                example: "En portrait, la règle d'or consiste à toujours effectuer la mise au point sur l'œil du sujet le plus proche de l'appareil.",
+                specs: ["AF (Autofocus) / MF (Manuel)", "Focus Peaking", "Plan de netteté"],
+                related: ["autofocus-continu", "collimateurs", "profondeur-de-champ", "distance-minimale-map"]
+            },
+            {
+                id: "nombre-guide",
+                term: "Nombre guide (NG)",
+                english: "Guide Number (GN)",
+                category: "Matériel",
+                shortDef: "Indice mesurant la puissance maximale d'un flash électronique, exprimé en mètres pour une sensibilité de 100 ISO.",
+                fullDef: "Le Nombre Guide permet de calculer la portée maximale du flash selon l'ouverture choisie grâce à la formule : Distance maximale = Nombre Guide ÷ Ouverture (f/). Plus le NG est élevé, plus le flash est puissant.",
+                example: "Un flash cobra ayant un Nombre Guide de 60 (à 100 ISO) peut éclairer correctement un sujet situé à 15 mètres avec une ouverture de f/4 (60 ÷ 4 = 15 m).",
+                specs: ["Formule : NG = Distance × f/", "Mesuré à ISO 100", "Ex: NG 36 à NG 60 (Cobra)"],
+                related: ["synchronisation-flash", "ouverture", "iso"]
+            },
+            {
+                id: "obturateur-mecanique-electronique",
+                term: "Obturateur (Mécanique vs Électronique)",
+                english: "Mechanical vs Electronic Shutter",
+                category: "Matériel",
+                shortDef: "Dispositif contrôlant la durée d'exposition du capteur à la lumière, soit par des rideaux physiques, soit par lecture numérique.",
+                fullDef: "L'obturateur mécanique utilise deux rideaux physiques devant le capteur. L'obturateur électronique active et désactive numériquement les pixels : il est 100% silencieux, sans vibration et atteint des vitesses extrêmes (1/32 000s), mais peut provoquer du Rolling Shutter.",
+                example: "Passer en obturateur électronique silencieux est indispensable lors d'un mariage à l'église, d'un concert classique ou en photo animalière discrète.",
+                specs: ["Mécanique : 1/8000s max", "Électronique : 1/32000s & silencieux", "Attention au banding néon"],
+                related: ["vitesse-obturation", "rolling-shutter", "synchronisation-flash"]
+            },
+            {
+                id: "ouverture",
+                term: "Ouverture (Nombre f/)",
+                english: "Aperture (f-stop)",
+                category: "Exposition",
+                shortDef: "Taille de l'orifice du diaphragme laissant passer la lumière, notée f/1.4, f/2.8, f/8, etc. Contrôle la luminosité et la profondeur de champ.",
+                fullDef: "Le nombre f/ est un rapport (Focale ÷ Diamètre d'ouverture). Par conséquent, plus le chiffre est petit (ex: f/1.4), plus l'ouverture est grande, laissant entrer beaucoup de lumière et réduisant la profondeur de champ. Plus le chiffre est grand (ex: f/16), plus l'ouverture est étroite.",
+                example: "Utiliser f/1.8 pour isoler un visage sur un fond très flou ; utiliser f/11 pour qu'un paysage soit net du premier plan aux montagnes.",
+                specs: ["f/1.2 - f/2.8 : Grande (Flou)", "f/5.6 - f/8 : Piqué optimal", "f/11 - f/22 : Petite (Paysage)"],
+                related: ["diaphragme", "profondeur-de-champ", "bokeh", "triangle-exposition"]
+            },
+            {
+                id: "pare-soleil",
+                term: "Pare-soleil",
+                english: "Lens Hood",
+                category: "Matériel",
+                shortDef: "Accessoire cylindrique ou en corolle fixé à l'avant de l'objectif pour bloquer les rayons lumineux latéraux parasites.",
+                fullDef: "Le pare-soleil empêche la lumière hors champ de frapper la lentille frontale, préservant ainsi le contraste et évitant le flare. Il offre également une excellente protection mécanique contre les chocs, les traces de doigts et les gouttes de pluie.",
+                example: "Toujours monter le pare-soleil à l'endroit (et non rangé à l'envers sur l'objectif) dès que l'on sort photographier en extérieur.",
+                specs: ["Évite le flare & voile", "Protège la lentille frontale", "Forme corolle ou cylindrique"],
+                related: ["flare", "contre-jour", "vignettage"]
+            },
+            {
+                id: "photosite",
+                term: "Photosite (Pixel physique)",
+                english: "Photosite / Pixel Pitch",
+                category: "Capteur & Numérique",
+                shortDef: "Cellule photoélectrique microscopique à la surface du capteur qui capte les photons pendant l'exposition.",
+                fullDef: "Un capteur de 24 mégapixels contient 24 millions de photosites. Plus la surface d'un photosite est grande (ex: 24 Mpx sur Plein Format vs 24 Mpx sur smartphone), plus il capte de lumière individuellement, améliorant la dynamique et réduisant le bruit.",
+                example: "Un boîtier Plein Format de 24 Mpx possède de gros photosites (env. 5,9 µm) qui excellent en photo de nuit par rapport à un capteur surpixellisé.",
+                specs: ["Mesuré en micromètres (µm)", "Grands photosites = moins de bruit", "Recouvert d'un filtre RVB"],
+                related: ["capteur-cmos", "bruit-numerique", "plein-format", "plage-dynamique"]
+            },
+            {
+                id: "pique",
+                term: "Piqué (Acuité optique)",
+                english: "Sharpness / Acutance",
+                category: "Optique & Objectifs",
+                shortDef: "Sensation de netteté extrême, de précision des micro-détails et de micro-contraste délivrée par un objectif.",
+                fullDef: "Le piqué combine le pouvoir séparateur d'un objectif (capacité à distinguer deux lignes très proches) et son micro-contraste. La plupart des objectifs atteignent leur piqué maximal lorsqu'on ferme le diaphragme de 2 à 3 crans par rapport à la pleine ouverture.",
+                example: "Un objectif 50mm f/1.8 est souvent légèrement doux sur les bords à f/1.8, mais devient extrêmement piqué du centre aux coins à f/4 ou f/5.6.",
+                specs: ["Optimal à f/4 - f/8", "Dégradé par la diffraction", "Mesuré par courbes MTF"],
+                related: ["diffraction", "ouverture", "aberration-chromatique"]
+            },
+            {
+                id: "plage-dynamique",
+                term: "Plage dynamique",
+                english: "Dynamic Range (DR)",
+                category: "Capteur & Numérique",
+                shortDef: "Écart maximal d'intensité lumineuse (exprimé en IL/stops) qu'un capteur peut enregistrer simultanément entre le noir le plus profond et le blanc le plus vif.",
+                fullDef: "L'œil humain perçoit environ 20 IL de dynamique. Les meilleurs capteurs numériques plein format atteignent aujourd'hui 14 à 15 IL à ISO natif, permettant de récupérer énormément de détails dans les ombres sombres en post-traitement.",
+                example: "Une forte plage dynamique permet de photographier un paysage avec un ciel lumineux et des rochers à l'ombre sans sacrifier l'un des deux.",
+                specs: ["14 à 15 IL (Plein Format)", "Maximale à ISO natif (100)", "Exploitable en fichier RAW"],
+                related: ["hdr", "raw", "histogramme", "iso"]
+            },
+            {
+                id: "plein-format",
+                term: "Capteur Plein Format (24×36)",
+                english: "Full Frame (FF)",
+                category: "Capteur & Numérique",
+                shortDef: "Capteur numérique mesurant 36 × 24 mm, reprenant les dimensions exactes du film argentique 35mm standard.",
+                fullDef: "Référence des photographes professionnels, le Plein Format offre de grands photosites, une excellente montée en ISO, une large plage dynamique, un véritable angle de champ grand-angle sans recadrage et une profondeur de champ plus courte à cadrage équivalent.",
+                example: "Idéal pour le mariage, le reportage en basse lumière, le portrait à très faible profondeur de champ et l'architecture.",
+                specs: ["Dimensions : 36 × 24 mm", "Facteur recadrage : 1,0x", "Excellente gestion hauts ISO"],
+                related: ["aps-c", "micro-quatre-tiers", "facteur-de-recadrage", "bokeh"]
+            },
+            {
+                id: "pose-longue",
+                term: "Pose longue (Pose B / Bulb)",
+                english: "Long Exposure",
+                category: "Techniques Photo",
+                shortDef: "Technique utilisant une vitesse d'obturation lente (de quelques secondes à plusieurs minutes) pour figer ce qui est immobile et flouter ce qui bouge.",
+                fullDef: "En laissant l'obturateur ouvert longtemps sur trépied, les éléments en mouvement (vagues, cascades, nuages, phares de voitures, étoiles) créent des traînées soyeuses ou lumineuses spectaculaires.",
+                example: "Une pose de 30 secondes au bord de la mer transforme les vagues agitées en une brume laiteuse paisible autour des rochers.",
+                specs: ["De 1s à plusieurs minutes", "Trépied obligatoire", "Mode Bulb (B) au-delà de 30s"],
+                related: ["vitesse-obturation", "filtre-nd", "heure-bleue", "file-panning"]
+            },
+            {
+                id: "posemetre",
+                term: "Posemètre (Cellule d'exposition)",
+                english: "Light Meter",
+                category: "Exposition",
+                shortDef: "Capteur mesurant la luminosité de la scène afin de déterminer ou recommander les réglages d'exposition appropriés.",
+                fullDef: "Intégré dans tous les boîtiers numériques (mesure de la lumière réfléchie par le sujet), le posemètre affiche une échelle graduée (de -3 à +3 IL) dans le viseur. Le '0' au centre indique l'exposition jugée neutre par l'appareil.",
+                example: "En mode Manuel (M), le photographe ajuste l'ouverture, la vitesse et les ISO jusqu'à amener le curseur du posemètre sur 0 (ou légèrement à droite).",
+                specs: ["Matricielle / Pondérée / Spot", "Calibré sur gris 18%", "Affiché dans le viseur"],
+                related: ["exposition", "mesure-spot", "correction-exposition", "charte-de-gris"]
+            },
+            {
+                id: "profondeur-de-champ",
+                term: "Profondeur de champ (PdC)",
+                english: "Depth of Field (DoF)",
+                category: "Optique & Objectifs",
+                shortDef: "Zone de netteté acceptable située devant et derrière le plan exact où la mise au point a été effectuée.",
+                fullDef: "La profondeur de champ dépend de trois facteurs clés : l'ouverture (plus elle est grande, ex f/1.4, plus la PdC est courte), la focale (plus elle est longue, plus la PdC est courte) et la distance au sujet (plus on est proche, plus la PdC est fine).",
+                example: "Une faible profondeur de champ détache le modèle de l'arrière-plan en portrait ; une grande profondeur de champ garde tout net en paysage.",
+                specs: ["Ouverture + Focale + Distance", "1/3 devant, 2/3 derrière le point", "Contrôle l'isolation du sujet"],
+                related: ["ouverture", "bokeh", "cercle-de-confusion", "distance-hyperfocale"]
+            },
+            {
+                id: "raw",
+                term: "Format RAW (Négatif numérique)",
+                english: "RAW Image Format (.CR3, .NEF, .ARW, .RAF, .DNG)",
+                category: "Capteur & Numérique",
+                shortDef: "Fichier brut enregistrant l'intégralité des données non compressées et non traitées captées par le capteur.",
+                fullDef: "Véritable négatif numérique codé sur 12, 14 ou 16 bits, le RAW ne subit aucun traitement destructif dans le boîtier. Il nécessite un logiciel de développement (Lightroom, Capture One, DxO) mais offre une latitude de retouche colossale (récupération des hautes lumières, balance des blancs).",
+                example: "Si une photo de mariage est sous-exposée de 2 IL ou prise avec une mauvaise balance des blancs, le fichier RAW permet de la sauver intégralement sans perte de qualité.",
+                specs: ["Données brutes 12-16 bits", "Développement obligatoire", "Latitude de retouche max"],
+                related: ["jpeg", "plage-dynamique", "echantillonnage-couleurs", "balance-des-blancs"]
+            },
+            {
+                id: "regle-des-tiers",
+                term: "Règle des tiers",
+                english: "Rule of Thirds",
+                category: "Composition & Lumière",
+                shortDef: "Principe de composition consistant à diviser l'image en 9 rectangles égaux via deux lignes horizontales et deux verticales.",
+                fullDef: "Placer les éléments majeurs (horizon, regard, silhouette) le long de ces lignes ou sur leurs quatre points d'intersection ('points forts') crée une composition naturellement équilibrée, dynamique et plus agréable à l'œil qu'un cadrage systématiquement centré.",
+                example: "En paysage, placer l'horizon sur la ligne du tiers inférieur si le ciel est spectaculaire, ou sur le tiers supérieur pour mettre en valeur un premier plan riche.",
+                specs: ["Grille 3 × 3", "4 points d'intersection forts", "Évite le centrage statique"],
+                related: ["lignes-de-force", "angle-de-champ"]
+            },
+            {
+                id: "rolling-shutter",
+                term: "Rolling Shutter (Obturation déroulante)",
+                english: "Rolling Shutter Effect",
+                category: "Capteur & Numérique",
+                shortDef: "Déformation visuelle des objets en mouvement rapide causée par le balayage séquentiel ligne par ligne du capteur.",
+                fullDef: "En obturateur électronique ou en vidéo, la plupart des capteurs lisent les pixels de haut en bas en quelques millisecondes plutôt que tous simultanément. Si un sujet ou l'appareil bouge très vite durant ce balayage, les lignes verticales apparaissent penchées (effet 'gelée').",
+                example: "Les pales d'un hélicoptère photographiées en obturateur électronique semblent courbées, ou les poteaux défilant depuis un train apparaissent inclinés.",
+                specs: ["Lecture ligne par ligne", "Pales courbées / Poteaux penchés", "Éliminé par Global Shutter"],
+                related: ["obturateur-mecanique-electronique", "capteur-cmos", "vitesse-obturation"]
+            },
+            {
+                id: "stabilisation-image",
+                term: "Stabilisation d'image (IBIS / OIS)",
+                english: "Image Stabilization (IBIS / OIS / VR / IS)",
+                category: "Matériel",
+                shortDef: "Système mécanique compensant les micro-tremblements des mains du photographe pour éviter le flou de bougé à basse vitesse.",
+                fullDef: "La stabilisation peut être intégrée dans l'objectif (OIS - déplacement d'une lentille) ou directement sur le capteur du boîtier sur 5 axes (IBIS - In-Body Image Stabilization). Combinés, ces systèmes permettent de gagner jusqu'à 7 ou 8 stops de vitesse à main levée.",
+                example: "Grâce à l'IBIS, il devient possible de prendre une photo parfaitement nette à main levée à 1/4s avec un grand-angle sans avoir besoin de trépied.",
+                specs: ["IBIS (Capteur 5 axes)", "OIS (Optique)", "Gain jusqu'à 8 stops"],
+                related: ["vitesse-obturation", "file-panning", "pose-longue"]
+            },
+            {
+                id: "synchronisation-flash",
+                term: "Vitesse de synchronisation flash (Synchro X / HSS)",
+                english: "Flash Sync Speed / High-Speed Sync",
+                category: "Matériel",
+                shortDef: "Vitesse d'obturation maximale à laquelle l'obturateur mécanique découvre intégralement le capteur pour recevoir l'éclair du flash.",
+                fullDef: "Au-delà de la vitesse de synchro native (souvent 1/200s ou 1/250s), les deux rideaux de l'obturateur forment une fente mobile : un éclair classique n'éclairerait alors qu'une bande de l'image. Le mode HSS (High-Speed Sync) émet des milliers de micro-impulsions pour contourner cette limite jusqu'à 1/8000s.",
+                example: "Utiliser le mode HSS en plein soleil permet d'utiliser un flash de débouchage tout en gardant une ouverture de f/1.4 à 1/4000s.",
+                specs: ["Synchro native : 1/200s - 1/250s", "HSS : jusqu'à 1/8000s", "Bande noire si dépassée"],
+                related: ["nombre-guide", "obturateur-mecanique-electronique", "vitesse-obturation"]
+            },
+            {
+                id: "teleobjectif",
+                term: "Téléobjectif",
+                english: "Telephoto Lens",
+                category: "Optique & Objectifs",
+                shortDef: "Objectif à longue focale (≥ 70mm en plein format) offrant un angle de champ étroit pour rapprocher les sujets distants.",
+                fullDef: "Outre son fort grossissement, le téléobjectif produit un effet optique dit de 'compression des plans' : l'arrière-plan semble beaucoup plus proche et imposant derrière le sujet, tandis que la profondeur de champ devient très courte.",
+                example: "Un 70-200mm f/2.8 est un standard absolu pour le portrait, le sport en salle et le spectacle ; un 400mm ou 600mm est utilisé pour la faune sauvage.",
+                specs: ["70mm à 600mm+ (FF)", "Compression des perspectives", "Sensible au flou de bougé"],
+                related: ["focale", "angle-de-champ", "bokeh", "stabilisation-image"]
+            },
+            {
+                id: "temperature-de-couleur",
+                term: "Température de couleur (Kelvin)",
+                english: "Color Temperature (K)",
+                category: "Composition & Lumière",
+                shortDef: "Grandeur physique mesurée en degrés Kelvin (K) caractérisant la teinte chaude (orangée) ou froide (bleutée) d'une source lumineuse.",
+                fullDef: "Basée sur le rayonnement d'un corps noir chauffé : paradoxalement, une température basse en Kelvin correspond à une lumière visuellement 'chaude' (rouge/orange), tandis qu'une température élevée correspond à une lumière visuellement 'froide' (bleue).",
+                example: "Bougie : ~1900K | Ampoule halogène : ~3000K | Soleil à midi : ~5500K | Ciel couvert : ~6500K | Ombre sous ciel bleu : ~8000K.",
+                specs: ["2000K - 3500K : Chaud (Orange)", "5500K : Neutre (Jour)", "6500K - 9000K : Froid (Bleu)"],
+                related: ["balance-des-blancs", "heure-doree", "heure-bleue"]
+            },
+            {
+                id: "triangle-exposition",
+                term: "Triangle d'exposition",
+                english: "Exposure Triangle",
+                category: "Exposition",
+                shortDef: "Relation d'interdépendance entre les trois réglages régissant l'exposition : Ouverture, Vitesse d'obturation et Sensibilité ISO.",
+                fullDef: "Modifier l'un des trois sommets du triangle modifie la quantité de lumière et oblige à compenser sur l'un des deux autres pour conserver la même exposition globale, chaque réglage ayant en parallèle un impact créatif propre (flou d'arrière-plan, figé du mouvement ou grain).",
+                example: "Pour figer un sportif en augmentant la vitesse de 1/250s à 1/1000s (-2 IL), il faut par exemple ouvrir le diaphragme de f/5.6 à f/2.8 (+2 IL) ou monter les ISO de 400 à 1600 (+2 IL).",
+                specs: ["Ouverture (f/) → PdC", "Vitesse (s) → Mouvement", "ISO → Bruit numérique"],
+                related: ["exposition", "ouverture", "vitesse-obturation", "iso", "il-ev"]
+            },
+            {
+                id: "vignettage",
+                term: "Vignettage",
+                english: "Vignetting",
+                category: "Optique & Objectifs",
+                shortDef: "Assombrissement progressif des coins et des bords de l'image par rapport au centre.",
+                fullDef: "Le vignettage optique est fréquent sur les objectifs grand-angles et à pleine ouverture car les rayons lumineux arrivant obliquement sur les bords du capteur subissent une perte d'intensité. Il peut aussi être ajouté volontairement en retouche pour recentrer l'attention sur le sujet.",
+                example: "Souvent visible à f/1.4 sur un 35mm, il disparaît presque totalement en fermant le diaphragme à f/2.8 ou f/4.",
+                specs: ["Coins plus sombres", "Fort à pleine ouverture", "Effet créatif ou optique"],
+                related: ["ouverture", "grand-angle", "distorsion-optique", "pare-soleil"]
+            },
+            {
+                id: "vitesse-obturation",
+                term: "Vitesse d'obturation (Temps de pose)",
+                english: "Shutter Speed",
+                category: "Exposition",
+                shortDef: "Durée pendant laquelle l'obturateur reste ouvert pour exposer le capteur à la lumière, exprimée en secondes ou fractions de seconde.",
+                fullDef: "Une vitesse rapide (1/1000s, 1/4000s) fige net les actions les plus fugaces et évite le flou de bougé. Une vitesse lente (1/15s, 2s, 30s) laisse le mouvement s'inscrire sous forme de flou artistique ou de traînées lumineuses.",
+                example: "Règle empirique sans stabilisation : utiliser une vitesse au moins égale à l'inverse de la focale (ex: minimum 1/200s pour un objectif de 200mm) pour éviter le flou de bougé.",
+                specs: ["1/4000s : Sport / Oiseaux", "1/125s : Portrait / Rue", "1s - 30s : Pose longue (Trépied)"],
+                related: ["triangle-exposition", "pose-longue", "file-panning", "obturateur-mecanique-electronique"]
+            },
+            {
+                id: "focus-stacking",
+                term: "Focus Stacking (Empilement de mise au point)",
+                english: "Focus Stacking",
+                category: "Techniques Photo",
+                shortDef: "Technique consistant à fusionner plusieurs photos prises à différentes distances de mise au point pour obtenir une netteté totale du premier plan à l'infini.",
+                fullDef: "Très utilisée en macrophotographie, nature morte et paysage, cette méthode contourne les limites physiques de la profondeur de champ et de la diffraction. On prend une série de clichés en décalant légèrement le plan de netteté à chaque vue, puis un logiciel assemble uniquement les zones nettes de chaque image.",
+                example: "En macro sur un insecte à f/5.6, prendre 25 photos de la tête à l'abdomen permet d'obtenir un insecte entièrement net tout en conservant un arrière-plan crémeux.",
+                specs: ["Macro & Paysage", "Fusion logicielle (Helicon / Photoshop)", "Évite la diffraction à f/22"],
+                related: ["macrophotographie", "profondeur-de-champ", "diffraction", "mise-au-point"]
+            },
+            {
+                id: "light-painting",
+                term: "Light Painting (Peinture lumineuse)",
+                english: "Light Painting",
+                category: "Techniques Photo",
+                shortDef: "Technique de prise de vue en pose longue dans l'obscurité consistant à déplacer une source lumineuse pour dessiner ou éclairer sélectivement une scène.",
+                fullDef: "En réglant l'appareil sur une pose longue (10 à 60 secondes ou mode Bulb) dans un environnement sombre, le photographe utilise des lampes torches, tubes LED ou laine d'acier pour tracer des formes lumineuses dans l'air ou peindre avec la lumière les volumes d'un bâtiment ou d'un objet.",
+                example: "Éclairer progressivement une vieille voiture abandonnée la nuit avec une lampe LED chaude pendant une pose de 30 secondes sur trépied.",
+                specs: ["Pose longue / Mode Bulb", "Obscurité + Trépied", "Torches LED / Fibres optiques"],
+                related: ["pose-longue", "vitesse-obturation", "iso", "heure-bleue"]
+            },
+            {
+                id: "methode-brenizer",
+                term: "Méthode Brenizer (Panorama Bokeh)",
+                english: "Brenizer Method / Bokeh Panorama",
+                category: "Techniques Photo",
+                shortDef: "Technique assemblant plusieurs clichés pris au téléobjectif à grande ouverture pour simuler le rendu grand-angle d'un capteur moyen format à très faible profondeur de champ.",
+                fullDef: "Popularisée par le photographe Ryan Brenizer, cette technique consiste à photographier un sujet avec une longue focale lumineuse (ex: 85mm f/1.4) puis à prendre une mosaïque de photos tout autour du décor sans changer la mise au point ni l'exposition, avant de les assembler en panorama.",
+                example: "Obtenir un plan large d'un couple dans un parc avec un arrière-plan totalement fondu comme si l'image avait été prise avec un objectif 35mm f/0.7 imaginaire.",
+                specs: ["Téléobjectif + Grande ouverture", "Assemblage panoramique", "Rendu Moyen Format"],
+                related: ["bokeh", "profondeur-de-champ", "teleobjectif", "panorama-assemblage"]
+            },
+            {
+                id: "regle-sunny-16",
+                term: "Règle du Sunny 16 (Soleil 16)",
+                english: "Sunny 16 Rule",
+                category: "Techniques Photo",
+                shortDef: "Méthode empirique permettant d'estimer une exposition juste sans posemètre en plein soleil : ouverture f/16 et vitesse égale à l'inverse des ISO.",
+                fullDef: "Par journée ensoleillée avec des ombres nettes, régler le diaphragme sur f/16 et la vitesse d'obturation sur la valeur la plus proche de la sensibilité ISO choisie (ex: 1/100s pour ISO 100) garantit une exposition correcte. On ouvre ensuite d'un cran selon la couverture nuageuse (f/11 léger voile, f/8 nuageux, f/5.6 couvert).",
+                example: "En argentique avec une pellicule 400 ISO par grand soleil, on règle directement f/16 et 1/500s sans avoir besoin de pile dans le boîtier.",
+                specs: ["Plein soleil = f/16", "Vitesse ≈ 1 / ISO", "Idéal argentique & manuel"],
+                related: ["exposition", "triangle-exposition", "posemetre", "ouverture"]
+            },
+            {
+                id: "zone-system",
+                term: "Zone System (Système des zones)",
+                english: "Ansel Adams Zone System",
+                category: "Techniques Photo",
+                shortDef: "Méthode rigoureuse de mesure de l'exposition et de développement inventée par Ansel Adams divisant les tonalités en 11 zones du noir pur (0) au blanc pur (X).",
+                fullDef: "Chaque zone correspond à un écart de 1 IL (stop), la Zone V représentant le gris moyen 18%. Cette technique permet au photographe de visualiser à l'avance comment chaque partie de la scène (neige texturée en Zone VIII, peau claire en Zone VI, ombre détaillée en Zone III) sera rendue sur le tirage final.",
+                example: "Mesurer en spot sur une façade blanche ensoleillée et appliquer +2 IL place ce mur en Zone VII, garantissant qu'il reste blanc sans être brûlé.",
+                specs: ["11 zones (0 à X)", "Zone V = Gris 18%", "Inventé par Ansel Adams"],
+                related: ["mesure-spot", "charte-de-gris", "il-ev", "plage-dynamique"]
+            },
+            {
+                id: "ettr-exposer-a-droite",
+                term: "ETTR (Exposer à droite)",
+                english: "Expose To The Right",
+                category: "Techniques Photo",
+                shortDef: "Technique numérique consistant à surexposer légèrement à la prise de vue (sans brûler les hautes lumières) pour maximiser la qualité des données dans les ombres.",
+                fullDef: "Les capteurs numériques enregistrent la moitié de leurs niveaux tonaux dans le cran le plus lumineux de l'histogramme. Décaler la courbe de l'histogramme vers la droite puis ramener la luminosité en post-traitement RAW réduit drastiquement le bruit numérique dans les zones sombres.",
+                example: "Appliquer +0,7 IL ou +1 IL en RAW sur un paysage contrasté tant que les nuages ne clignotent pas en alerte de surexposition.",
+                specs: ["Histogramme calé à droite", "Uniquement en RAW", "Réduit le bruit des ombres"],
+                related: ["histogramme", "raw", "bruit-numerique", "plage-dynamique"]
+            },
+            {
+                id: "zoom-burst-coup-de-zoom",
+                term: "Coup de zoom (Zoom Burst)",
+                english: "Zoom Burst Technique",
+                category: "Techniques Photo",
+                shortDef: "Technique créative consistant à tourner la bague de zoom pendant une pose relativement lente pour créer un effet d'explosion radiale vers le centre.",
+                fullDef: "En utilisant une vitesse d'obturation autour de 1/15s à 1/4s et en actionnant rapidement la bague de focale d'un zoom (ex: de 24mm à 70mm) durant le déclenchement, les lignes de l'image filent vers le sujet central, produisant un dynamisme saisissant.",
+                example: "Photographier un monument illuminé la nuit ou un portrait en soirée avec un coup de zoom pour attirer violemment le regard vers le centre.",
+                specs: ["Zoom mécanique requis", "Vitesse 1/15s - 1/2s", "Effet tunnel / vitesse"],
+                related: ["vitesse-obturation", "file-panning", "pose-longue"]
+            },
+            {
+                id: "icm-flou-bouge-intentionnel",
+                term: "ICM (Flou de bougé intentionnel)",
+                english: "Intentional Camera Movement",
+                category: "Techniques Photo",
+                shortDef: "Technique artistique consistant à déplacer volontairement l'appareil photo pendant une pose lente pour transformer le paysage en peinture abstraite.",
+                fullDef: "En effectuant un mouvement vertical, horizontal ou circulaire fluide avec le boîtier à des vitesses comprises entre 1/8s et 1s, les formes et couleurs se fondent en coups de pinceau impressionnistes.",
+                example: "Un balayage vertical rapide devant une forêt de bouleaux en automne crée des stries graphiques évoquant une toile abstraite.",
+                specs: ["Vitesse 1/8s à 1s", "Mouvement fluide du boîtier", "Rendu pictural / abstrait"],
+                related: ["pose-longue", "vitesse-obturation", "file-panning"]
+            },
+            {
+                id: "strobist-flash-deporte",
+                term: "Strobist (Flash déporté)",
+                english: "Off-Camera Flash (OCF)",
+                category: "Techniques Photo",
+                shortDef: "Technique d'éclairage consistant à détacher un ou plusieurs flashes du boîtier et à les déclencher à distance pour sculpter la lumière.",
+                fullDef: "Un flash monté sur la griffe de l'appareil éclaire de face et écrase les reliefs. En le plaçant sur un pied à 45° avec un parapluie ou une boîte à lumière piloté par déclencheur radio, on obtient un éclairage de studio portable n'importe où en extérieur.",
+                example: "Placer un flash cobra dans une octobox à gauche d'un modèle en extérieur pour créer un éclairage Rembrandt modelant le visage.",
+                specs: ["Déclencheur radio sans fil", "Mode manuel ou TTL", "Façonneurs portables"],
+                related: ["synchronisation-flash", "nombre-guide", "lumiere-douce", "eclairage-rembrandt"]
+            },
+            {
+                id: "eclairage-rembrandt",
+                term: "Éclairage Rembrandt",
+                english: "Rembrandt Lighting",
+                category: "Techniques Photo",
+                shortDef: "Technique d'éclairage de portrait caractérisée par un petit triangle
