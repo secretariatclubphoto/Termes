@@ -1,10 +1,10 @@
-const CACHE_NAME = "pci2000-lexique-photo-v1";
+const CACHE_NAME = "pci2000-lexique-photo-v2";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./icon-lex-192.png",
+  "./icon-lex-512.png"
 ];
 
 // Installation : mise en cache initiale des ressources essentielles de l'application
